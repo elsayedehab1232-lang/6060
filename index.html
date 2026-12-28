@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>امتحان الفيزياء - آخر 60 سؤال</title>
+<style>
+:root{color-scheme:dark;--bg:#182023;--card:#202b2e;--tx:#eef2f2;--mu:#9aa8a9;--bd:#35464a;--ac:#8fbfba;--ok:#63d3a6;--okb:#173a2e;--no:#ff8f85;--nob:#412422}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+main{max-width:640px;margin:auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px;margin-bottom:14px}
+h1{margin:0 0 4px;font-size:1.5rem}.mu{color:var(--mu);font-size:.9rem}
+label{display:block;margin-top:14px;font-weight:600}
+select,button{font:inherit;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:11px 14px;width:100%}
+button{cursor:pointer}button.main{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:700;margin-top:14px}
+button.main{color:#14201f}
+.en{direction:ltr;text-align:left;unicode-bidi:isolate}
+.opt{display:block;margin-top:10px;direction:ltr;text-align:left}
+.opt.sel{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac) inset}
+.opt.ok{border-color:var(--ok);background:var(--okb)}.opt.no{border-color:var(--no);background:var(--nob)}
+.row{display:flex;gap:10px}.top{display:flex;justify-content:center;gap:16px}
+.bar{height:8px;background:var(--bd);border-radius:8px;overflow:hidden;margin:8px 0 14px}.bar i{display:block;height:100%;background:var(--ac)}
+.zikr{text-align:center;color:var(--ac);font-size:1.6rem;font-weight:700;margin:22px 0 18px}
+.quiz{border:0;border-radius:24px;padding:24px 18px}.quiz b{font-weight:500;font-size:1.15rem}
+.opt{padding:16px 18px}button:disabled{opacity:.4;cursor:default}button.fin{margin-top:12px;background:var(--card)}
+.score{font-size:3rem;font-weight:800;text-align:center;direction:ltr}
+</style></head><body><main id="app"></main>
+<script>
+const BANK=[["Which particle carries a positive electric charge?", ["Neutron", "Electron", "All three particles", "Proton"], 3], ["Which atomic particle has no electric charge?", ["Proton", "Electron", "Positive ion", "Neutron"], 3], ["What is the SI unit of electric charge?", ["Ohm", "Newton", "Ampere", "Coulomb"], 3], ["What is the magnitude of the elementary charge?", ["9.11×10⁻³¹ C", "1.6×10⁻⁶ C", "9×10⁹ C", "1.6×10⁻¹⁹ C"], 3], ["What happens when two negative charges are brought near each other?", ["They attract", "They lose all charge", "They become neutral", "They repel"], 3], ["Which quantity remains constant in an isolated system?", ["Electric force", "Charge on each individual body", "Electric field at every point", "Total electric charge"], 3], ["How many excess electrons produce a charge of −4 μC?", ["4×10¹³", "2.5×10⁻¹³", "6.4×10¹³", "2.5×10¹³"], 3], ["An insulator that loses electrons during rubbing becomes what?", ["Uncharged regardless of electron loss", "Always neutral", "Negatively charged", "Positively charged"], 3], ["Which expression gives the magnitude of the force between two point charges?", ["k(q₁+q₂)/r²", "k×|q₁q₂|/r", "kr²/|q₁q₂|", "k×|q₁q₂|/r²"], 3], ["What is the approximate value of Coulomb's constant?", ["9×10⁻⁹ N·m²/C²", "1.6×10⁻¹⁹ N·m²/C²", "9×10⁹ N/C", "9×10⁹ N·m²/C²"], 3], ["If the distance between two charges doubles, what happens to the force?", ["It becomes half", "It quadruples", "It doubles", "It becomes one-quarter"], 3], ["If both charges double at fixed separation, how does the force change?", ["It remains unchanged", "It doubles", "It halves", "It quadruples"], 3], ["Two point charges exert forces on each other. How are these forces related?", ["Different in magnitude and same in direction", "Equal in magnitude and same in direction", "Both always zero", "Equal in magnitude and opposite in direction"], 3], ["Find the force magnitude between 2 μC and 3 μC separated by 0.30 m (k = 9×10⁹ N·m²/C²).", ["6.0 N", "0.06 N", "1.8 N", "0.60 N"], 3], ["Where is the zero-force point for a nonzero test charge between two unequal positive source charges?", ["Outside them, closer to the larger charge", "At the midpoint in all cases", "Outside them, closer to the smaller charge", "Between them, closer to the smaller charge"], 3], ["For two opposite-sign charges of unequal magnitude, where is the zero-force point?", ["At the midpoint", "Outside the interval, on the larger-magnitude charge's side", "Between the charges", "Outside the interval, on the smaller-magnitude charge's side"], 3], ["What is the resultant magnitude of perpendicular force components of 3 N and 4 N?", ["7 N", "12 N", "1 N", "5 N"], 3], ["How is electric field defined using force F on a test charge q₀?", ["E = F/q₀²", "E = Fq₀", "E = q₀/F", "E = F/q₀"], 3], ["What is the SI unit of electric field strength?", ["C/s", "N·C", "C/N", "N/C"], 3], ["A 2 μC test charge experiences a force of 0.01 N. What is the field magnitude?", ["0.02 N/C", "2000 N/C", "500 N/C", "5000 N/C"], 3], ["What is the field magnitude 0.30 m from a 3 μC point charge (k = 9×10⁹ N·m²/C²)?", ["3×10³ N/C", "9×10⁵ N/C", "9×10⁴ N/C", "3×10⁵ N/C"], 3], ["In which direction do field lines point near an isolated negative charge?", ["Tangentially around the charge", "Randomly", "Radially outward", "Radially inward"], 3], ["Why can electric field lines never cross?", ["Field lines are physical wires", "The field is always zero", "Charges cannot move", "The field cannot have two directions at one point"], 3], ["What determines the direction of the electric field at a point on a field line?", ["The mass of the test charge", "The normal to the line", "The length of the line", "The tangent to the line"], 3], ["A negative charge in a uniform electric field accelerates in which direction under electric force alone?", ["In no direction", "Perpendicular to the field", "Along the field", "Opposite to the field"], 3], ["What is the acceleration of a particle of charge q and mass m under electric force alone in field E?", ["qm/E", "mE/q", "E/(qm)", "qE/m"], 3], ["What is the equivalent resistance of 10 Ω and 8 Ω connected in series?", ["80 Ω", "4.44 Ω", "2 Ω", "18 Ω"], 3], ["What is the equivalent resistance of 10 Ω and 8 Ω connected in parallel?", ["18 Ω", "80 Ω", "8 Ω", "4.44 Ω"], 3], ["What current corresponds to 2 C passing through a wire in 5 s?", ["10 A", "2.5 A", "0.2 A", "0.4 A"], 3], ["How much charge passes through a circuit carrying 200 mA for one hour?", ["200 C", "0.2 C", "72 C", "720 C"], 3], ["What is heat?", ["The temperature of an object", "The mass of a hot object", "The volume of a substance", "Thermal energy transferred due to a temperature difference"], 3], ["When a warm hand holds ice, in which direction does heat flow?", ["Equally in both directions with zero net transfer", "From the ice to the hand", "No heat flows", "From the hand to the ice"], 3], ["What is the SI base unit of temperature?", ["Joule", "Fahrenheit", "Celsius", "Kelvin"], 3], ["Which device measures temperature?", ["Voltmeter", "Ammeter", "Barometer", "Thermometer"], 3], ["What happens when two bodies in thermal equilibrium are placed in thermal contact?", ["Both continuously gain heat", "The larger body always loses heat", "Their temperatures must change", "No net heat transfer occurs"], 3], ["If A and B are each in thermal equilibrium with C, what follows?", ["A must be hotter than B", "A and B must have different temperatures", "B must be hotter than A", "A and B are in thermal equilibrium with each other"], 3], ["What is a fixed point used in establishing a temperature scale?", ["The mass of a thermometer", "Any randomly selected temperature", "The average temperature of a room", "A reproducible temperature at which a particular physical property occurs"], 3], ["What is the freezing point of pure water on the Fahrenheit scale?", ["100°F", "0°F", "212°F", "32°F"], 3], ["What is the boiling point of pure water on the Fahrenheit scale at standard pressure?", ["273°F", "100°F", "32°F", "212°F"], 3], ["What is 50°F in degrees Celsius?", ["90°C", "18°C", "32°C", "10°C"], 3], ["What is 25°C in kelvins?", ["25 K", "273.15 K", "248.15 K", "298.15 K"], 3], ["What is 37°C on the Fahrenheit scale?", ["37°F", "66.6°F", "310°F", "98.6°F"], 3], ["What is 300 K in degrees Celsius?", ["32°C", "573.15°C", "80.33°C", "26.85°C"], 3], ["What is 90°F in kelvins, approximately?", ["32.22 K", "283.15 K", "363.15 K", "305.37 K"], 3], ["What temperature corresponds to absolute zero on the Kelvin scale?", ["100 K", "273.15 K", "32 K", "0 K"], 3], ["How many joules are equivalent to 1 calorie according to the lecture?", ["0.4186 J", "1000 J", "4186 J", "4.186 J"], 3], ["How many calories are in 2 kilocalories?", ["2 cal", "0.002 cal", "200 cal", "2000 cal"], 3], ["Which expression gives the heat transferred during a temperature change without a phase change?", ["Q = ΔT/(mc)", "Q = m/(cΔT)", "Q = mc/ΔT", "Q = mcΔT"], 3], ["What is the sign of Q when a system loses heat?", ["Always zero", "Always undefined", "Positive", "Negative"], 3], ["What is ΔT when a sample cools from 80°C to 30°C?", ["−110°C", "50°C", "110°C", "−50°C"], 3], ["What does specific heat capacity represent in the lecture's gram-based convention?", ["Heat required to melt 1 g", "Heat required to raise an entire sample by 1°C", "Temperature change per unit time", "Heat required to raise 1 g by 1°C"], 3], ["Which unit is used for specific heat in the lecture?", ["J·g·°C", "J/°C", "J/g", "J/(g·°C)"], 3], ["Which has the greatest specific heat among water, copper, gold and silver according to the lecture table?", ["Copper", "Gold", "Silver", "Water"], 3], ["How much heat raises 100 g of water by 10°C (c = 4.184 J/(g·°C))?", ["41.84 J", "1000 J", "418.4 J", "4184 J"], 3], ["A 20 g sample absorbs 100 J and warms by 10°C. What is its specific heat?", ["5 J/(g·°C)", "2 J/(g·°C)", "50 J/(g·°C)", "0.5 J/(g·°C)"], 3], ["A sample has a heat capacity of 50 J/°C. How much heat raises its temperature by 4°C?", ["54 J", "12.5 J", "46 J", "200 J"], 3], ["How is the heat capacity C of a sample related to its mass m and specific heat c?", ["C = c/m", "C = m+c", "C = m/c", "C = mc"], 3], ["Which mechanism transfers heat through a solid by interactions between neighboring particles?", ["Convection", "Radiation", "Evaporation", "Conduction"], 3], ["Which mechanism involves bulk motion within a liquid or gas?", ["Radiation", "Conduction", "Freezing", "Convection"], 3], ["Which mechanism can transfer thermal energy through empty space?", ["Convection", "All require matter", "Conduction", "Radiation"], 3]];
+const app=document.getElementById('app');
+let S,timer;
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function home(){
+  clearInterval(timer);
+  app.innerHTML=`<div class="card"><h1>⚡ فيزياء: آخر 60 سؤال</h1><div class="mu">بنك الأسئلة: ${BANK.length} سؤال</div>
+  <label for="n">عدد الأسئلة</label><select id="n"><option>20</option><option>40</option><option value="${BANK.length}" selected>كل الأسئلة (${BANK.length})</option></select>
+  <label for="m">النظام</label><select id="m"><option value="exam">امتحان: النتيجة في الآخر</option><option value="train">تدريب: الإجابة تظهر فورًا</option></select>
+  <label for="t">الوقت</label><select id="t"><option value="0">من غير وقت</option><option value="15">15 دقيقة</option><option value="30">30 دقيقة</option><option value="60">60 دقيقة</option><option value="120">120 دقيقة</option></select>
+  <button class="main" id="go">ابدأ</button></div>`;
+  go.onclick=()=>start(shuffle([...BANK.keys()]).slice(0,+n.value),m.value,+t.value);
+}
+function start(ids,mode,mins){
+  clearInterval(timer);
+  S={mode,mins,i:0,end:mins?Date.now()+mins*60000:0,
+     qs:ids.map(k=>{const [q,o,c]=BANK[k];const order=shuffle([0,1,2,3]);return{k,q,o:order.map(x=>o[x]),c:order.indexOf(c),a:null}})};
+  if(S.end)timer=setInterval(tick,500);
+  show();
+}
+const ZIKR=['سُبْحَانَ الله','الحَمْدُ لله','لَا إِلَهَ إِلَّا الله','اللهُ أَكْبَر','اللهم صَلِّ على محمد ﷺ'];
+const clock=()=>{if(!S.end)return'';const s=Math.max(0,Math.ceil((S.end-Date.now())/1000));return'⏱ '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function tick(){const e=document.getElementById('clk');if(e)e.textContent=clock();if(Date.now()>=S.end)result()}
+function show(){
+  const x=S.qs[S.i],N=S.qs.length,lock=S.mode==='train'&&x.a!==null;
+  app.innerHTML=`<div class="top mu"><span>سؤال ${S.i+1} من ${N}</span><span id="clk">${clock()}</span></div>
+  <div class="bar"><i style="width:${(S.i+1)/N*100}%"></i></div>
+  <div class="zikr">${ZIKR[S.i%ZIKR.length]}</div>
+  <div class="card quiz"><div class="en"><b>${esc(x.q)}</b></div>
+  ${x.o.map((o,j)=>`<button class="opt ${lock?(j===x.c?'ok':j===x.a?'no':''):(j===x.a?'sel':'')}" data-j="${j}">${esc(o)}</button>`).join('')}</div>
+  <div class="row"><button id="prev" ${S.i?'':'disabled'}>السابق</button><button class="main" style="margin:0" id="next">${S.i===N-1?'إنهاء':x.a===null?'عدّيه دلوقتي':'التالي'}</button></div>
+  <button class="fin" id="fin">إنهاء وشوف الدرجة</button>`;
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(lock)return;x.a=+b.dataset.j;show()});
+  prev.onclick=()=>{S.i--;show()};
+  next.onclick=()=>{if(S.i<N-1){S.i++;show()}else submit()};
+  fin.onclick=submit;
+}
+function submit(){
+  const left=S.qs.filter(x=>x.a===null).length;
+  if(!left||confirm('لسه فيه '+left+' سؤال من غير إجابة. تسلّم برضه؟'))result();
+}
+function result(){
+  clearInterval(timer);
+  const N=S.qs.length,good=S.qs.filter(x=>x.a===x.c).length,bad=S.qs.filter(x=>x.a!==x.c),p=Math.round(good/N*100);
+  app.innerHTML=`<div class="card"><div class="score">${good} / ${N}</div><div style="text-align:center">${p}% — ${p>=85?'ممتاز 🎉':p>=65?'كويس 👍':p>=50?'محتاج مراجعة':'راجع وحاول تاني 💪'}</div>
+  ${bad.length?'<button class="main" id="re">امتحني في الغلط بس</button>':''}<button id="new" style="margin-top:10px">امتحان جديد</button></div>
+  ${bad.length?'<h3>مراجعة الأخطاء</h3>':''}
+  ${bad.map(x=>`<div class="card"><div class="en"><b>${esc(x.q)}</b></div><div class="opt">${x.a===null?'—':'❌ '+esc(x.o[x.a])}<br>✅ ${esc(x.o[x.c])}</div></div>`).join('')}`;
+  if(bad.length)re.onclick=()=>start(shuffle(bad.map(x=>x.k)),'train',0);
+  document.getElementById('new').onclick=home;
+  scrollTo(0,0);
+}
+home();
+</script>
+<script data-goatcounter="https://elsayedehab.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>
